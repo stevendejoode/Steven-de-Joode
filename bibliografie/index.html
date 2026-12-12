@@ -256,11 +256,11 @@ a.xref{font-weight:600;color:var(--acc)}
 .vpl{margin:12px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink)}
 .vpl-l{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-right:6px}
 .panel-foot select#lib{max-width:100%}
-#toggle-all{margin:0 14px 0 8px}
 
 .stand{max-width:36em;margin:18px 0 22px;padding:2px 0 2px 16px;border-left:3px solid var(--acc);font-size:16.5px;line-height:1.55;color:var(--ink)}
 .stand b{color:var(--acc);font-weight:600}
 .stand a{color:var(--acc)}
+
 
 </style>
 </head>
@@ -319,7 +319,7 @@ a.xref{font-weight:600;color:var(--acc)}
     </div>
     <div class="status-row">
       <p id="count" role="status" aria-live="polite" style="margin:0"></p>
-      <p id="qhint" style="margin:0"><span class="hint-text">Zoek op auteur, titel, plaats, bibliotheek of nummer. Hoofdletters, accenten en ij/y tellen niet mee. Druk op / om te zoeken.</span> <button type="button" class="linkbtn js-only" id="toggle-all" aria-pressed="false">Alles openklappen</button> <button type="button" class="linkbtn" id="reset" hidden>Wis alles</button></p>
+      <p id="qhint" style="margin:0"><span class="hint-text">Zoek op auteur, titel, plaats, bibliotheek of nummer. Hoofdletters, accenten en ij/y tellen niet mee. Druk op / om te zoeken.</span> <button type="button" class="linkbtn" id="reset" hidden>Wis alles</button></p>
     </div>
     <div class="panel" id="panel">
       <div class="panel-grid">
@@ -1494,14 +1494,6 @@ a.xref{font-weight:600;color:var(--acc)}
   $('#empty-reset').addEventListener('click',resetAll);
   $('#lib').addEventListener('change',function(){var had=hasFilter();state.lib={};if(this.value)state.lib[this.value]=true;apply();if(!had&&this.value)setTimeout(toResults,60)});
   $('#sort').addEventListener('change',function(){state.sort=this.value;sortLists();syncUrl()});
-  var allOpen=false;
-  $('#toggle-all').addEventListener('click',function(){
-    allOpen=!allOpen;
-    $$('details.more').forEach(function(d){d.open=allOpen});
-    autoOpened=[];
-    this.textContent=allOpen?'Alles dichtklappen':'Alles openklappen';
-    this.setAttribute('aria-pressed',allOpen?'true':'false');
-  });
   function goTo(id,flash){
     var t=document.getElementById(id);if(!t)return;
     t.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
