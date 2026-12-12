@@ -262,6 +262,64 @@ a.xref{font-weight:600;color:var(--acc)}
 .stand a{color:var(--acc)}
 
 
+.hits{margin:0 0 30px}
+.hits[hidden]{display:none}
+.hits-h{margin:0;font-size:clamp(22px,3vw,28px);font-weight:600;letter-spacing:-.01em}
+.hits-h span{color:var(--acc)}
+.hits-var{margin:8px 0 0;font-size:15.5px;color:var(--grey)}
+.hits-var b{color:var(--ink);font-weight:600}
+.hitlist{list-style:none;margin:14px 0 0;padding:0;border-top:1.5px solid var(--line)}
+.hitrow{font-weight:400;display:grid;grid-template-columns:5em minmax(0,1fr);gap:4px 14px;padding:13px 6px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.hitrow:hover{background:var(--card)}
+.hitrow:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.hid{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.hbody{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hti{font-weight:600;font-size:16.5px;line-height:1.35}
+.hmeta{font-size:14px;color:var(--grey)}
+.hsn{font-size:14.5px;line-height:1.5;color:var(--ink)}
+.hlab{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-right:4px}
+.hits-more{margin:14px 0 0}
+#didyou{margin:0 0 14px;font-size:16px}
+@media (max-width:560px){.hitrow{grid-template-columns:1fr}}
+@media print{.hits{display:none!important}}
+
+.hitlist .hitrow .hsn,.hitlist .hitrow .hmeta{font-weight:400}
+.hitlist .hitrow .hlab{font-weight:600}
+
+/* beweging: alleen waar die iets uitlegt */
+:root{interpolate-size:allow-keywords}
+.mk{background:linear-gradient(transparent 56%,rgba(77,138,232,.30) 56%) 0 0/100% 100% no-repeat;padding:0 .1em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html.js .mk{background-size:0% 100%;transition:background-size .9s ease .5s}
+html.js .mk.in{background-size:100% 100%}
+html.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html.js .years .ybars .bar{transform-origin:bottom;transform:scaleY(0)}
+html.js .years .ybars .n{opacity:0}
+html.js .years.go .ybars .bar{animation:grow .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+html.js .years.go .ybars .n{opacity:1;transition:opacity .4s ease;transition-delay:calc(var(--i,0)*70ms + 450ms)}
+.bars .fill{transform-origin:left}
+html.js .fig .fill{transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*50ms + 150ms)}
+html.js .fig.in .fill{transform:none}
+.more::details-content,.how::details-content{block-size:0;overflow:clip;transition:block-size .28s ease,content-visibility .28s allow-discrete}
+.more[open]::details-content,.how[open]::details-content{block-size:auto}
+.hits.enter .hitrow{animation:rise .35s ease both;animation-delay:calc(var(--d,0)*35ms)}
+@media (prefers-reduced-motion:reduce){
+  html.js .rv{opacity:1!important;transform:none!important}
+  html.js .years .ybars .bar{transform:none!important;animation:none!important}
+  html.js .years .ybars .n{opacity:1!important}
+  html.js .fig .fill{transform:none!important}
+  html.js .mk{background-size:100% 100%!important}
+}
+@media print{
+  html.js .rv{opacity:1!important;transform:none!important}
+  html.js .years .ybars .bar,html.js .fig .fill{transform:none!important;animation:none!important}
+  html.js .years .ybars .n{opacity:1!important}
+  html.js .mk{background-size:100% 100%!important}
+  .more::details-content,.how::details-content{block-size:auto!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -285,9 +343,9 @@ a.xref{font-weight:600;color:var(--acc)}
       <p class="kicker">Bibliografie</p>
       <h1>Bibliografie van de <span class="acc">polemiek</span> rond Van Leenhofs <em>Den hemel op aarden</em></h1>
       <p class="by">Steven de Joode</p>
-      <p class="lead">71 beschrijvingen van drukken uit 1703 tot 1758. Zoek op auteur, titel, plaats, bibliotheek of nummer.</p>
+      <p class="lead"><span class="mk">71 beschrijvingen van drukken uit 1703 tot 1758</span>. Zoek op auteur, titel, plaats, bibliotheek of nummer.</p>
       <p class="lead">In 1703 verscheen <i>Den hemel op aarden</i> van Frederik van Leenhof, predikant te Zwolle. Afdeling A beschrijft de drukken van zijn eigen werk. Afdeling B beschrijft de brieven, traktaten, samenspraken, gedichten en kerkelijke besluiten die naar aanleiding daarvan verschenen.</p>
-      <p class="stand"><b>Stand van 2008.</b> Ik maakte deze bibliografie voor mijn scriptie. Sindsdien hebben onderzoekers mogelijk nieuwe edities en exemplaren ontdekt. Dat heb ik niet gecontroleerd. Weet je meer? <a href="https://www.linkedin.com/in/stevendejoode/">Laat het me weten</a>.</p>
+      <p class="stand"><b><span class="mk">Stand van 2008.</span></b> Ik maakte deze bibliografie voor mijn scriptie. Sindsdien hebben onderzoekers mogelijk nieuwe edities en exemplaren ontdekt. Dat heb ik niet gecontroleerd. Weet je meer? <a href="https://www.linkedin.com/in/stevendejoode/">Laat het me weten</a>.</p>
       <ul class="facts" aria-label="In het kort">
         <li><b>71</b><span>beschrijvingen</span></li>
         <li><b>15</b><span>van Van Leenhof zelf</span></li>
@@ -319,7 +377,7 @@ a.xref{font-weight:600;color:var(--acc)}
     </div>
     <div class="status-row">
       <p id="count" role="status" aria-live="polite" style="margin:0"></p>
-      <p id="qhint" style="margin:0"><span class="hint-text">Zoek op auteur, titel, plaats, bibliotheek of nummer. Hoofdletters, accenten en ij/y tellen niet mee. Druk op / om te zoeken.</span> <button type="button" class="linkbtn" id="reset" hidden>Wis alles</button></p>
+      <p id="qhint" style="margin:0"><span class="hint-text">Zoek op auteur, titel, plaats, bibliotheek of nummer. Hoofdletters, accenten en spelvarianten tellen niet mee, zoals Hakvoord en Hakvoort. Druk op / om te zoeken.</span> <button type="button" class="linkbtn" id="reset" hidden>Wis alles</button></p>
     </div>
     <div class="panel" id="panel">
       <div class="panel-grid">
@@ -1332,7 +1390,7 @@ a.xref{font-weight:600;color:var(--acc)}
     var out=[],n;while(n=w.nextNode())out.push(n.nodeValue);return out.join(' ');
   }
   entries.forEach(function(e){
-    e._hay=fold(textOf($('.e-main',e))+' '+e.dataset.id);
+    var raw=textOf($('.e-main',e));e._raw=raw;e._hay=skey(raw+' '+e.dataset.id);
     e._idk=e.dataset.id.toLowerCase();
     e._year=e.dataset.year;e._genres=e.dataset.genre.split('|');
   });
@@ -1340,17 +1398,33 @@ a.xref{font-weight:600;color:var(--acc)}
   function tokens(q){var t=[],re=/"([^"]+)"|(\S+)/g,m;while(m=re.exec(q))t.push(m[1]||m[2]);return t}
   var ACC={a:'aàáâäãå',e:'eèéêë',i:'iìíîï',o:'oòóôöõ',u:'uùúûü',c:'cç',n:'nñ',s:'sß'};
   function esc(c){return c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
-  function tokenRegex(tok){
-    var f=fold(tok),out='';
-    for(var i=0;i<f.length;i++){
-      var c=f[i];
-      if(c==='y')out+='(?:ij|y|ĳ)';
-      else if(ACC[c])out+='['+ACC[c]+']';
+  /* spelsleutel: oude en nieuwe spelling krijgen dezelfde sleutel (Hakvoord = Hakvoort) */
+  function skey(s){
+    return fold(s).replace(/ei|ey/g,'y').replace(/uy/g,'ui').replace(/gh/g,'g').replace(/ch/g,'x').replace(/ph/g,'f')
+      .replace(/th/g,'t').replace(/ck/g,'k').replace(/c/g,'k').replace(/dt/g,'t').replace(/d(?![a-z])/g,'t').replace(/([a-z])\1+/g,'$1');
+  }
+  var ALIAS=[['frederik','fredericus','fredrik','frederick','frederic']].map(function(g){return g.map(skey)});
+  function aliasKeys(k){for(var i=0;i<ALIAS.length;i++)if(ALIAS[i].indexOf(k)>=0)return ALIAS[i];return [k]}
+  function pat(k){
+    var out='',i=0;
+    while(i<k.length){
+      var c=k[i];
+      if(k.substr(i,2)==='ui'){out+='(?:ui|uy)+';i+=2;continue}
+      if(c==='y')out+='(?:ij|ĳ|y|ei|ey)+';
+      else if(c==='x')out+='(?:ch|x)+';
+      else if(c==='f')out+='(?:ph|f)+';
+      else if(c==='k')out+='(?:ck|k|c)+';
+      else if(c==='t')out+='(?:th|dt|t|d)+';
+      else if(c==='g')out+='(?:gh|g)+';
+      else if(ACC[c])out+='['+ACC[c]+']+';
+      else if(/[a-z]/.test(c))out+=c+'+';
       else if(c==="'")out+="['‘’]";
       else out+=esc(c);
+      i++;
     }
     return out;
   }
+  function tokenRegex(tok){return aliasKeys(skey(tok)).map(pat).join('|')}
   function clearMarks(){
     $$('mark.hit').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});
   }
@@ -1376,6 +1450,7 @@ a.xref{font-weight:600;color:var(--acc)}
     return {found:found,inDetails:inDetails};
   }
 
+  function hayHas(h,k){return h.indexOf(k)>=0||(k.length>1&&k.slice(-1)==='t'&&h.indexOf(k.slice(0,-1)+'d')>=0)}
   function anyOn(g){return Object.keys(state[g]).length>0}
   function matches(e,words,idToks){
     if(anyOn('sec')&&!state.sec[e.dataset.sec])return false;
@@ -1385,23 +1460,122 @@ a.xref{font-weight:600;color:var(--acc)}
     if(anyOn('lib')&&!(e.dataset.lib||'').split('|').some(function(l){return state.lib[l]}))return false;
     if(anyOn('genre')&&!e._genres.some(function(g){return state.genre[g]}))return false;
     for(var i=0;i<idToks.length;i++){var k=idToks[i];if(!(e._idk===k||e._idk.indexOf(k+'.')===0))return false}
-    for(var j=0;j<words.length;j++){if(e._hay.indexOf(words[j])<0)return false}
+    for(var j=0;j<words.length;j++){if(!words[j].some(function(k){return hayHas(e._hay,k)}))return false}
     return true;
   }
+
+
+  /* treffers: lijst met fragmenten en spelvarianten */
+  var FIELDS=[['title','Titelblad',3],['author','Auteur',3],['colofon','Colofon',1],['gedagtekend','Gedagtekend',1],['fonds','Fonds',1],['literatuur','Literatuur',1],['exemplaren','Exemplaren',1],['commentaar','Commentaar',1],['kenm','Kenmerken',1],['nietgecoll','Niet gecollationeerd',1],['collatie','Collatie',1]];
+  var hitsBox=document.createElement('div');hitsBox.className='hits';hitsBox.id='hits';hitsBox.hidden=true;
+  $('#empty').parentNode.insertBefore(hitsBox,$('#empty'));
+  var hitsAll=false,hitsQ='',HITMAX=20;
+  function h(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function hlHtml(str,re){
+    var out='',last=0,m;re.lastIndex=0;
+    while((m=re.exec(str))){if(m[0]===''){re.lastIndex++;continue}out+=h(str.slice(last,m.index))+'<mark>'+h(m[0])+'</mark>';last=m.index+m[0].length}
+    return out+h(str.slice(last));
+  }
+  function snippet(text,re){
+    re.lastIndex=0;var m=re.exec(text);if(!m)return null;
+    var a=Math.max(0,m.index-55),b=Math.min(text.length,m.index+m[0].length+70);
+    if(a>0){var sp=text.indexOf(' ',a);if(sp>=0&&sp<m.index)a=sp+1}
+    if(b<text.length){var sp2=text.lastIndexOf(' ',b);if(sp2>m.index+m[0].length)b=sp2}
+    return (a>0?'… ':'')+hlHtml(text.slice(a,b),re)+(b<text.length?' …':'');
+  }
+  function shortTitle(t){
+    t=(t||'').split(/[;:]/)[0].trim();
+    if(t.length>90){t=t.slice(0,90);t=t.slice(0,t.lastIndexOf(' '))+' …'}
+    return t;
+  }
+  function renderHits(list,wt){
+    if(!wt.length||!list.length||!Object.keys(data).length){hitsBox.hidden=true;hitsBox.innerHTML='';return}
+    if(hitsQ!==state.q){hitsAll=false;hitsQ=state.q}
+    var src=wt.map(tokenRegex).join('|');
+    var rows=list.map(function(e){
+      var d=data[e.dataset.id]||{},score=0,sn=[];
+      FIELDS.forEach(function(f){
+        var tx=d[f[0]];if(!tx)return;
+        var re=new RegExp(src,'gi');
+        if(re.test(tx)){score+=f[2];if(sn.length<2){var x=snippet(tx,new RegExp(src,'gi'));if(x)sn.push('<span class="hsn"><span class="hlab">'+f[1]+'</span> '+x+'</span>')}}
+      });
+      return {e:e,d:d,score:score,sn:sn,o:+e.parentNode.dataset.o};
+    });
+    rows.sort(function(a,b){return b.score-a.score||a.o-b.o});
+    /* andere spellingen die meetellen */
+    var vc={};
+    wt.forEach(function(t){
+      var re=new RegExp(tokenRegex(t),'gi'),tl=fold(t);
+      list.forEach(function(e){
+        var d=data[e.dataset.id]||{};
+        FIELDS.forEach(function(f){
+          var tx=d[f[0]];if(!tx)return;re.lastIndex=0;var m;
+          while((m=re.exec(tx))){if(m[0]==='')break;var a=m.index,z=m.index+m[0].length;while(a>0&&/[A-Za-zÀ-ÿĳ]/.test(tx[a-1]))a--;while(z<tx.length&&/[A-Za-zÀ-ÿĳ]/.test(tx[z]))z++;var k=fold(tx.slice(a,z));re.lastIndex=Math.max(z,re.lastIndex);if(fold(m[0])!==tl&&k!==tl)vc[k]=(vc[k]||0)+1}
+        });
+      });
+    });
+    var vars=Object.keys(vc).sort(function(a,b){return vc[b]-vc[a]||(a<b?-1:1)}).slice(0,6);
+    var n=rows.length,shownRows=hitsAll?rows:rows.slice(0,HITMAX);
+    var html='<h2 class="hits-h"><span>'+n+'</span> '+(n===1?'treffer':'treffers')+'</h2>';
+    if(vars.length)html+='<p class="hits-var">Ook gevonden als: '+vars.map(function(v){return '<b>'+h(v)+'</b> ('+vc[v]+')'}).join(', ')+'.</p>';
+    html+='<ol class="hitlist">'+shownRows.map(function(r,ri){
+      var d=r.d,meta=[d.year,d.author,d.format,d.type].filter(Boolean).join(' · ');
+      return '<li style="--d:'+Math.min(ri,8)+'"><a class="xref hitrow" href="#'+h(r.e.dataset.id)+'"><span class="hid">'+h(r.e.dataset.id)+'</span><span class="hbody"><span class="hti">'+h(shortTitle(d.title))+'</span>'+(meta?'<span class="hmeta">'+h(meta)+'</span>':'')+r.sn.join('')+'</span></a></li>';
+    }).join('')+'</ol>';
+    if(n>HITMAX&&!hitsAll)html+='<p class="hits-more"><button type="button" class="linkbtn" id="hits-more">Toon alle '+n+' treffers</button></p>';
+    var was=hitsBox.hidden;hitsBox.innerHTML=html;hitsBox.hidden=false;
+    if(was){hitsBox.classList.add('enter');clearTimeout(hitsBox._t);hitsBox._t=setTimeout(function(){hitsBox.classList.remove('enter')},900)}
+  }
+  hitsBox.addEventListener('click',function(e){if(e.target.id==='hits-more'){hitsAll=true;apply()}});
+
+  /* geen treffers: bedoelde je ...? */
+  var vocab=null;
+  function lev(a,b){
+    if(Math.abs(a.length-b.length)>2)return 9;
+    var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;
+    for(i=1;i<=a.length;i++){var c=[i];for(j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
+    return p[b.length];
+  }
+  var didyou=document.createElement('p');didyou.id='didyou';didyou.hidden=true;
+  $('#empty').insertBefore(didyou,$('#empty').firstChild.nextSibling);
+  function suggest(shown,wt){
+    didyou.hidden=true;didyou.innerHTML='';
+    if(shown||!wt.length)return;
+    if(!vocab){
+      vocab={};
+      entries.forEach(function(e){(e._raw.toLowerCase().match(/[a-zà-ÿ]{4,}/g)||[]).forEach(function(w){vocab[w]=(vocab[w]||0)+1})});
+    }
+    var out=[];
+    wt.forEach(function(t){
+      var k=skey(t);if(k.length<4)return;
+      var best=null,bd=9,bc=0,max=k.length>=7?2:1;
+      Object.keys(vocab).forEach(function(w){
+        var d=lev(k,skey(w));
+        if(d<=max&&(d<bd||(d===bd&&vocab[w]>bc))){best=w;bd=d;bc=vocab[w]}
+      });
+      if(best&&skey(best)!==k)out.push(best);
+    });
+    if(out.length)didyou.innerHTML='Bedoelde je '+out.map(function(w){return '<button type="button" class="linkbtn didyou-b" data-w="'+h(w)+'">'+h(w)+'</button>'}).join(', ')+'?';
+    didyou.hidden=!out.length;
+  }
+  didyou.addEventListener('click',function(e){
+    var b=e.target.closest('.didyou-b');if(!b)return;
+    state.q=b.dataset.w;input.value=state.q;apply();
+  });
 
   var autoOpened=[];
   function apply(opts){
     opts=opts||{};
     clearMarks();
     autoOpened.forEach(function(d){d.open=false});autoOpened=[];
-    var toks=tokens(state.q),words=[],idToks=[],hl=[];
-    toks.forEach(function(t){var k=idKey(t);if(k)idToks.push(k);else{words.push(fold(t));hl.push(tokenRegex(t))}});
+    var toks=tokens(state.q),words=[],idToks=[],hl=[],wtoks=[],shownList=[];
+    toks.forEach(function(t){var k=idKey(t);if(k)idToks.push(k);else{words.push(aliasKeys(skey(t)));hl.push(tokenRegex(t));wtoks.push(t)}});
     var shown=0;
     entries.forEach(function(e){
       var ok=matches(e,words,idToks);
       e.hidden=!ok;e.parentNode.hidden=!ok;
       if(ok){
-        shown++;
+        shown++;shownList.push(e);
         if(hl.length){
           var r=highlight(e,new RegExp(hl.join('|'),'gi'));
           var det=$('details.more',e);
@@ -1410,6 +1584,8 @@ a.xref{font-weight:600;color:var(--acc)}
         }
       }
     });
+    renderHits(shownList,wtoks);
+    suggest(shown,wtoks);
     /* groepskoppen verbergen als er niets in zit */
     $$('[data-group]').forEach(function(g){
       var has=$$('.entry',g).some(function(e){return !e.hidden});
@@ -1533,6 +1709,36 @@ a.xref{font-weight:600;color:var(--acc)}
   var before=[];
   window.addEventListener('beforeprint',function(){before=$$('details').map(function(d){return d.open});$$('details').forEach(function(d){d.open=true})});
   window.addEventListener('afterprint',function(){$$('details').forEach(function(d,i){d.open=before[i]})});
+
+
+  /* beweging */
+  (function(){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('.ybars .yb').forEach(function(b,i){b.style.setProperty('--i',i)});
+    $$('.bars .fill').forEach(function(f,i){f.style.setProperty('--i',i%8)});
+    var rv=$$('main .entry,main .sec-h,main .sec-lead,main .card:not(.empty),main .fig,main #resultaten .kicker').filter(function(x,i,a){return a.indexOf(x)===i});
+    rv.forEach(function(x){x.classList.add('rv')});
+    var targets=rv.concat($$('.mk'),$$('.years'));
+    if(!('IntersectionObserver' in window)||reduce){
+      targets.forEach(function(x){x.classList.add(x.classList.contains('years')?'go':'in')});
+    }else{
+      var io=new IntersectionObserver(function(es){es.forEach(function(en){
+        if(!en.isIntersecting)return;
+        en.target.classList.add(en.target.classList.contains('years')?'go':'in');io.unobserve(en.target);
+      })},{threshold:0.08,rootMargin:'0px 0px -4% 0px'});
+      targets.forEach(function(x){io.observe(x)});
+    }
+    window.addEventListener('beforeprint',function(){targets.forEach(function(x){x.classList.add(x.classList.contains('years')?'go':'in')})});
+    /* kerncijfers tellen kort op */
+    if(!reduce){
+      $$('.facts b').forEach(function(b){
+        var n=parseInt(b.textContent,10);if(!n||n<2)return;
+        var t0=null,dur=700;b.textContent='0';
+        function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);b.textContent=String(Math.round(n*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step);else b.textContent=String(n)}
+        requestAnimationFrame(step);
+      });
+    }
+  })();
 
   readUrl();sortLists();apply();
   if(hasFilter()&&(groups.some(anyOn)))panel.classList.add('open'),toggleBtn.setAttribute('aria-expanded','true');
